@@ -66,9 +66,14 @@ function displayName(detail) {
   // Retém o histórico quando o banco só identifica a operação.
   return clean(detail.replace(/^(?:compra (?:no |com |cart[aã]o )?(?:d[eé]bito|cr[eé]dito)|transfer[eê]ncia (?:enviada|recebida)(?: pelo pix)?|pix (?:enviado|recebido|efetuado)|pagamento (?:de boleto|efetuado))\s*(?:a|para|de)?\s*[:|–-]?\s+/i,'')) || detail;
 }
+function timeOf(value='') {
+  const match=String(value).match(/(?:^|[T\s])([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?(?=$|[^\d])/);
+  return match ? match[1].padStart(2,'0')+':'+match[2] : '';
+}
+function rowDateTime(row) {return [row.date.split('-').reverse().join('/'),row.time||'Hora não informada'].join(' · ');}
 function record(date, desc, n, out, extras={}) {
   const detail=clean(desc);
-  return {date,desc:displayName(detail),detail,amount:n.value,out,...extras};
+  return {date,time:timeOf(detail),desc:displayName(detail.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g,"")),detail,amount:n.value,out,...extras};
 }
 function readOFX(text) {
   const rows=[];
@@ -78,7 +83,7 @@ function readOFX(text) {
     if (!n || !date) continue;
     const name=field('NAME'),memo=field('MEMO'),type=field('TRNTYPE');
     const detail=[name,memo].filter((v,i,a)=>v && a.indexOf(v)===i).join(' · ');
-    rows.push(record(date,detail,n,n.sign<0 || /^(DEBIT|PAYMENT|ATM|FEE|CHECK)$/i.test(type),{desc:name||displayName(memo),ref:field('FITID')}));
+    rows.push(record(date,detail,n,n.sign<0 || /^(DEBIT|PAYMENT|ATM|FEE|CHECK)$/i.test(type),{desc:name||displayName(memo),ref:field('FITID'),time:timeOf(field('DTPOSTED').replace(/^(\d{8})(\d{2})(\d{2})/,'$1T$2:$3'))}));
   }
   return rows;
 }
@@ -118,6 +123,7 @@ function readCSV(text,year) {
   const col=pattern=>header.findIndex(c=>pattern.test(c));
   const d=col(dt),v=col(/^(?:valor|amount|quantia)\b/),debit=col(/^(debito|saidas?|debit|withdrawal)\b/),credit=col(/^(credito|entradas?|credit|deposit)\b/);
   const name=col(/estabelecimento|beneficiario|favorecido|recebedor|merchant|payee|^nome$/),note=col(/descri|historico|titulo|title|memo|detalhe|lancamento|description/),kind=col(/^tipo|^type|natureza/);
+  const time=col(/^(?:hora|horario|time)\b/);
   const rows=[];
   for (const r of data) {
     const date=dateOf(r[d],year),desc=clean(r[name]||r[note]),detail=[desc,clean(r[note])].filter((v,i,a)=>v && a.indexOf(v)===i).join(' · ');
@@ -125,7 +131,7 @@ function readCSV(text,year) {
     const db=amountOf(r[debit]),cr=amountOf(r[credit]),n=db||cr||amountOf(r[v]);
     if (!n) continue;
     const out=db?true:cr?false:direction(n,(r[kind]||'')+' '+detail,header[note]==='title');
-    rows.push(record(date,detail,n,out,{desc:displayName(desc)}));
+    rows.push(record(date,detail,n,out,{desc:displayName(desc),time:timeOf(r[time]||r[d])}));
   }
   return rows;
 }
@@ -269,16 +275,15 @@ function rowHTML(r) {
   return `<article class="bank-item" data-row="${r.id}">
     <div class="bank-line"><label><input data-p="on" type="checkbox" ${r.on?'checked':''}> <strong data-label>${esc(r.desc||'Estabelecimento não informado')}</strong></label>
     <b data-money class="${r.out?'negative':'positive'}">${r.out?'−':'+'} ${brl(r.amount)}</b></div>
-    <small data-meta>${r.date.split('-').reverse().join('/')} · ${esc(r.cat)} · ${r.out?'Despesa':'Receita'}</small>
+    <small data-meta>${rowDateTime(r)}</small>
     ${r.duplicate||r.repeated?`<p class="bank-warning">${r.duplicate?'Possível duplicado na conta':'Lançamento repetido no arquivo'}</p>`:''}
     ${r.yearInferred?'<p class="bank-warning">Confira o ano sugerido para esta data.</p>':''}
     <details><summary>Conferir e editar</summary><div class="bank-fields">
     <label class="bank-name">Estabelecimento ou favorecido<input data-p="desc" value="${esc(r.desc)}"></label>
     <label>Data<input data-p="date" type="date" value="${r.date}"></label>
+    <label>Hora<input data-p="time" type="time" value="${r.time||''}"></label>
     <label>Valor (R$)<input data-p="amount" type="number" min="0.01" step="0.01" inputmode="decimal" value="${r.amount||''}"></label>
-    <label>Tipo<select data-p="out"><option value="expense" ${r.out?'selected':''}>Despesa</option><option value="income" ${r.out?'':'selected'}>Receita</option></select></label>
-    <label>Categoria<select data-p="cat">${options(r.out?catsOut:catsIn,r.cat)}</select></label>
-    <label>Meio de pagamento<select data-p="pay">${options(['Pix','Débito','Crédito','Transferência','Boleto','Dinheiro','Outro'],r.pay)}</select></label>
+
     </div>${r.detail?`<p class="imp-note">Histórico do banco · ${esc(r.detail)}</p>`:''}</details></article>`;
 }
 function totals() {
@@ -307,13 +312,12 @@ function review() {
   $('#iList').oninput=e=>{
     const k=e.target.dataset.p;if (!k) return;
     const el=e.target.closest('[data-row]'),r=rows[+el.dataset.row],v=e.target.value;
-    if (k==='out') {r.out=v==='expense';r.cat=category(r.detail,r.out);el.querySelector('[data-p=cat]').innerHTML=options(r.out?catsOut:catsIn,r.cat);}
-    else if (k==='on') r.on=e.target.checked;
+    if (k==='on') r.on=e.target.checked;
     else if (k==='amount') r.amount=Number(v)>0 ? amountOf(v)?.value||0 : 0;
     else r[k]=v;
     el.querySelector('[data-label]').textContent=r.desc||'Estabelecimento não informado';
     const money=el.querySelector('[data-money]');money.className=r.out?'negative':'positive';money.textContent=(r.out?'−':'+')+' '+brl(r.amount);
-    el.querySelector('[data-meta]').textContent=[r.date.split('-').reverse().join('/'),r.cat,r.out?'Despesa':'Receita'].join(' · ');
+    el.querySelector('[data-meta]').textContent=rowDateTime(r);
     totals();
   };
   totals();saveButton.onclick=commit;
@@ -324,7 +328,7 @@ function commit() {
   if (!selected.length) return;
   saveButton.disabled=true;
   let id=db.transactions.reduce((max,t)=>Number.isSafeInteger(t.id)?Math.max(max,t.id):max,Date.now());
-  const batch=selected.map(r=>({id:++id,desc:clean(r.desc),amount:r.amount,type:r.out?'expense':'income',date:r.date,cat:r.cat,pay:r.pay,acct:account,status:'paid',tags:'extrato',note:r.detail===r.desc?'':r.detail,importKey:r.key,importRef:r.ref}));
+  const batch=selected.map(r=>({id:++id,desc:clean(r.desc),amount:r.amount,type:r.out?'expense':'income',date:r.date,time:r.time,cat:r.cat,pay:r.pay,acct:account,status:'paid',tags:'extrato',note:r.detail===r.desc?'':r.detail,importKey:r.key,importRef:r.ref}));
   const previous=db.transactions;
   db.transactions=batch.concat(previous);
   try {save();}

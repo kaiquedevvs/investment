@@ -9,7 +9,7 @@
       const dialog = document.createElement('dialog');
       dialog.setAttribute('aria-labelledby', 'statement-password-title');
       dialog.style.cssText = 'margin:auto;padding:1.25rem;border:1px solid #476657;border-radius:1rem;background:#101a16;color:#fff;max-width:min(92vw,24rem)';
-      dialog.innerHTML = '<form method="dialog"><h3 id="statement-password-title">Extrato protegido</h3><label>Senha do PDF<input type="password" autocomplete="off" required style="display:block;width:100%;margin:.75rem 0"></label><p></p><button type="button">Cancelar</button> <button type="submit" value="open">Abrir PDF</button></form><script src="../js/config.js"></script><script>const form=document.getElementById("contact");if(window.INV_SERVER){form.action=window.INV_SERVER+"/api/contact"}else{form.innerHTML="<p>Formulário temporariamente indisponível.</p>"}</script>';
+      dialog.innerHTML = '<form method="dialog"><h3 id="statement-password-title">Extrato protegido</h3><label>Senha do PDF<input type="password" autocomplete="off" required style="display:block;width:100%;margin:.75rem 0"></label><p></p><button type="button">Cancelar</button> <button type="submit" value="open">Abrir PDF</button></form>';
       dialog.querySelector('p').textContent = incorrect ? 'Senha incorreta. Tente novamente.' : 'A senha é usada apenas para abrir o arquivo neste aparelho.';
       const abort = () => dialog.close();
       dialog.querySelector('button').onclick = abort;

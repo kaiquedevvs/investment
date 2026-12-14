@@ -130,9 +130,9 @@ function buildCatsCard(){
     $('#ncName').value='';save();say('Categoria criada ✓');
   };
   $('#ncName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#ncAdd').click()}});
-  $('#ncList').addEventListener('click',e=>{
+  $('#ncList').addEventListener('click',async e=>{
     const b=e.target.closest('button[data-cat]');if(!b)return;const k=b.dataset.cat,n=b.dataset.n,u=catUse(n);
-    if(!confirm(u?`A categoria "${n}" está em ${u} registro(s). Eles continuam com esse nome, mas ela some das listas. Remover?`:`Remover a categoria "${n}"?`))return;
+    if(!await siteConfirm(u?`A categoria "${n}" está em ${u} registro(s). Eles continuam com esse nome, mas ela some das listas. Remover?`:`Remover a categoria "${n}"?`))return;
     db.cats[k]=(db.cats[k]||[]).filter(x=>x!==n);save();
   });
 }
@@ -232,7 +232,7 @@ function drawMarket(){
   const w=db.watch||[],st=d.stocks||{};
   const wl=w.length?w.map(t=>{const q=st[t];return `<div class="pend"><div><div class="itemname">${esc(t)}</div><div class="itemmeta">${q&&q.name?esc(q.name):(q?'':'sem cotação disponível')}</div></div><div style="display:flex;gap:10px;align-items:center"><span class="amount">${q&&q.price!=null?'R$ '+f2(q.price):'—'}</span>${ch(q&&q.pct)}<button type="button" class="btn" data-wdel="${esc(t)}" aria-label="Remover ${esc(t)} da lista">✕</button></div></div>`}).join(''):'<div class="small muted">Adicione códigos como PETR4, VALE3 ou MXRF11 para acompanhar.</div>';
   b.innerHTML=`<div class="mk-grid">${grid}</div><div style="margin-top:16px"><b class="small">Minha lista de acompanhamento</b>${wl}</div>
-  <form id="mkForm" class="mk-add"><input id="mkT" placeholder="Código (ex.: PETR4)" maxlength="7" autocomplete="off" aria-label="Código do ativo"><button class="btn">＋ Acompanhar</button></form><script src="../js/config.js"></script><script>const form=document.getElementById("contact");if(window.INV_SERVER){form.action=window.INV_SERVER+"/api/contact"}else{form.innerHTML="<p>Formulário temporariamente indisponível.</p>"}</script>
+  <form id="mkForm" class="mk-add"><input id="mkT" placeholder="Código (ex.: PETR4)" maxlength="7" autocomplete="off" aria-label="Código do ativo"><button class="btn">＋ Acompanhar</button></form>
   <div class="small muted" style="margin-top:10px">Atualizado às ${new Date(MK.ts||Date.now()).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}. Fontes públicas (Banco Central, AwesomeAPI e brapi), podem ter atraso. Informativo, não é recomendação de investimento.</div>`;
   $('#mkForm').onsubmit=e=>{e.preventDefault();const t=$('#mkT').value.trim().toUpperCase();if(!TK.test(t))return say('Código inválido. Exemplos: PETR4, VALE3, MXRF11.');db.watch=db.watch||[];if(db.watch.includes(t))return say('Esse código já está na lista.');if(db.watch.length>=10)return say('Limite de 10 ativos na lista.');db.watch.push(t);save();getMarket(true)};
   $$('#mkBody [data-wdel]').forEach(x=>x.onclick=()=>{db.watch=(db.watch||[]).filter(t=>t!==x.dataset.wdel);save();drawMarket()});
@@ -251,7 +251,6 @@ function buildSecurity(){
   const c=h('div',{className:'card',id:'secCard',style:'margin-top:16px'},`<div class="sectiontitle"><h3>Conta e segurança</h3></div>
   <div class="secrow"><b>Verificação em duas etapas</b><div id="mfaBox"><p class="sub">Carregando…</p></div></div>
   <div class="secrow"><b>Privacidade</b><p class="sub">Entenda como seus dados são tratados.</p><button type="button" class="btn" data-legal="privacy">Política de Privacidade</button> <button type="button" class="btn" data-legal="terms">Termos de Uso</button></div>
-  <div class="secrow" id="instRow"><b>Aplicativo para celular</b><p class="sub">Baixe o INVESTMENT no Android: abre rápido, funciona sem internet e usa a mesma conta do site, sempre sincronizado.</p><button type="button" class="btn primary" id="instBtn">📲 Baixar aplicativo</button></div>
   <div class="secrow danger"><b>Excluir minha conta</b><p class="sub">Apaga sua conta e todos os seus dados, na nuvem e neste aparelho. Não dá para desfazer. Baixe um backup antes, se quiser.</p><button type="button" class="btn" id="delAcc" style="color:#ff8585">Excluir minha conta</button></div>`);
   $('#settings').append(c);
   $('#delAcc').onclick=()=>form('Excluir minha conta',[{id:'c',label:'Digite EXCLUIR para confirmar',full:true,attrs:'autocomplete="off"'}],v=>{if(v.c.trim().toUpperCase()!=='EXCLUIR'){say('Digite EXCLUIR para confirmar.');return false}setTimeout(doDelete,50)},'<b>Atenção:</b> sua conta, seus lançamentos, metas, orçamentos e investimentos serão apagados definitivamente.');
@@ -311,10 +310,8 @@ function mfaOff(id){
    7) APLICATIVO (PWA): instalar e funcionar offline
    ===================================================================== */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-let dip=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;
-  if(!LS.inv_noinst)setTimeout(()=>{if(dip&&!$('#auth')&&window.toast){LS.inv_noinst=1;window.toast('Instale o INVESTMENT no seu aparelho','Instalar',()=>{window.invBaixarApp?window.invBaixarApp():(dip&&dip.prompt())})}},8000)});
-window.addEventListener('appinstalled',()=>{dip=null;const r=$('#instRow');if(r)r.hidden=true});
+
+window.addEventListener('beforeinstallprompt', event => event.preventDefault());
 
 /* =====================================================================
    LIGAÇÃO COM O RESTO DO APP
@@ -327,5 +324,6 @@ buildCatsCard();buildSecurity();buildMarket();
 applyCats();window.renderAll();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#investments.active'))getMarket(false)});
 })();
+
 
 

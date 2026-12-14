@@ -53,8 +53,8 @@ if(!logged&&!document.documentElement.dataset.authCallback&&!location.hash.inclu
 /* ---------- início: saudação, widgets, atalhos e dica ---------- */
 const dash=$('#dashboard');if(!dash||typeof db==='undefined')return;
 const box=document.createElement('div');box.id='home';
-box.innerHTML='<div class="hm-hi" id="hmHi"></div><div class="hm-top" id="hmTop"><button class="on" data-g="dashboard">Resumo</button><button data-g="transactions">Gastos</button><button data-g="goals">Metas</button><button data-g="investments">Investimentos</button><button class="eye" id="hmEye" aria-label="Ocultar valores">◉</button></div><div class="hm-row" id="hmRow"></div><div class="hm-qa"><button onclick="openModal(\'expense\')"><i>－</i>Despesa</button><button onclick="openModal(\'income\')"><i>＋</i>Receita</button><button onclick="openImport()"><i>⇩</i>Extrato</button><button onclick="go(\'goals\')"><i>◎</i>Metas</button></div><div class="hm-tip" id="hmTip"></div>';
-dash.prepend(box);
+box.innerHTML='<div class="hm-hi" id="hmHi"></div><div class="hm-top" id="hmTop"><button class="on" data-g="dashboard">Resumo</button><button data-g="transactions">Gastos</button><button data-g="goals">Metas</button><button data-g="investments">Investimentos</button><button class="eye" id="hmEye" aria-label="Ocultar valores">◉</button></div><section class="overview-panel" aria-label="Resumo e salário"><div class="hm-row" id="hmRow"></div></section><div class="hm-qa"><button onclick="openModal(\'expense\')"><i>－</i>Despesa</button><button onclick="openModal(\'income\')"><i>＋</i>Receita</button><button onclick="openImport()"><i>⇩</i>Extrato</button><button onclick="go(\'goals\')"><i>◎</i>Metas</button></div><div class="hm-tip" id="hmTip"></div>';
+dash.prepend(box);box.querySelector('.overview-panel').append(document.getElementById('salary'));
 box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 $('#hmEye').onclick=()=>{const p=$('#pv');p&&p.click()};
 const mm=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
@@ -70,12 +70,12 @@ function render(){const nm=(db.name||(window.CU&&CU.name)||'').split(' ')[0],hr=
  $('#hmRow').innerHTML=`<button class="hm-w" onclick="go('transactions')"><div><small>Saldo disponível</small><b>${brl(T.balance)}</b></div><small>${nacc} lançamento${nacc===1?'':'s'} · Receitas menos despesas</small></button>
  <button class="hm-w" onclick="go('reports')"><div><small>Gastos em ${mo}</small><b>${brl(s.a)}</b>${pc==null?'':`<span class="${pc>0?'up':'dn'}">${pc>0?'↑':'↓'} ${Math.abs(pc)}% vs mês passado</span>`}</div><svg viewBox="0 0 200 58" preserveAspectRatio="none"><polyline points="${s.pb}" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="${s.pa}" fill="none" stroke="#30d848" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <button class="hm-w" onclick="go('transactions')"><div><small>Contas a pagar</small><b>${brl(pend)}</b></div><small>${pend?'Despesas pendentes ou agendadas':'Tudo em dia'}</small></button>
- <button class="hm-w add" onclick="openModal('expense')" aria-label="Novo lançamento">＋</button>`;
+`;
  const inc=totals(db.transactions.filter(x=>x.date&&x.date.slice(0,7)===mm(new Date()))).income,sv=T.balance>0?T.balance:0,rend=sv*0.01;
  $('#hmTip').innerHTML=sv>0?`<b>Seu dinheiro parado pode render</b><span>Se os ${brl(sv)} do saldo rendessem 1% ao mês (taxa de exemplo, não é promessa), seriam cerca de ${brl(rend)} por mês. Veja opções em Investimentos.</span>`:`<b>Comece registrando o que entra e sai</b><span>${inc?'Você já lançou receitas neste mês. Agora registre as despesas ou importe o extrato.':'Importe o extrato do banco para ver tudo organizado em segundos.'}</span>`}
 const _r=window.renderAll;window.renderAll=()=>{_r();try{render()}catch(e){console.error(e)}};try{render()}catch(e){}
 
 /* barra "Pergunte à Larissa" */
-const ask=document.createElement('button');ask.id='askbar';ask.setAttribute('role','button');ask.tabIndex=0;ask.innerHTML='<i>✦</i>Pergunte à Larissa';
-const open=()=>{const b=$('#aib');b&&b.click()};ask.onclick=open;document.body.append(ask);
+const ask=document.createElement('button');ask.id='askbar';ask.setAttribute('role','button');ask.tabIndex=0;ask.innerHTML='<span class="larissa-portrait"><img src="assets/larissa-a-v2.webp" alt="" class="larissa-thumb" width="34" height="34"></span><span>Larissa</span>';ask.setAttribute('aria-label','Pergunte à Larissa');
+const open=()=>{const b=$('#aib');b&&b.click()};ask.onclick=open;document.querySelector('.top').append(ask);
 })();
