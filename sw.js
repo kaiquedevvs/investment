@@ -1,5 +1,5 @@
 /* INVESTMENT — service worker: deixa o site instalável e abrindo mesmo sem internet. */
-const prefix='investment:'+self.registration.scope+':', V=prefix+'v19';
+const prefix='investment:'+self.registration.scope+':', V=prefix+'v20';
 const SHELL = ['./','js/plus.js','css/plus.css', 'index.html', 'css/styles.css', 'css/motion.css', 'css/mobile-fix.css', 'css/calm.css', 'css/pierre.css', 'css/brand.css', 'js/ob.js', 'js/feed.js', 'js/import.js', 'js/pdf-reader.js', 'css/import-review.css', 'css/public.css', 'js/public-focus.js', 'termos/', 'privacidade/', 'contato/', 'js/config.js', 'js/app.js', 'js/pro.js', 'js/ia.js', 'js/mobile.js', 'js/larissa.js', 'js/cloud.js', 'js/extras.js', 'js/apk.js', 'js/a11y.js', 'js/appshell.js', 'js/motion.js','js/studio.js',
   'manifest.webmanifest', 'assets/logo-v2.webp', 'assets/banner-v2.webp', 'assets/larissa-a-v2.webp', 'assets/larissa-b-v2.webp', 'assets/larissa-c-v2.webp', 'assets/larissa-d-v2.webp', 'assets/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });

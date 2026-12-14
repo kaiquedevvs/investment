@@ -16,8 +16,8 @@ if(!logged&&!document.documentElement.dataset.authCallback&&!location.hash.inclu
  ob.innerHTML=`<main class="in" aria-labelledby="public-title">
  <div class="ob-copy"><div class="ob-wordmark"><img src="assets/logo-v2.webp" alt="">INVESTMENT</div>
  <h1 id="public-title" class="ob-h">Suas finanças<br>em um só lugar<span>.</span></h1>
- <p class="ob-summary">${window.INV_SERVER?"14 dias grátis, sem cartão. Depois, R$ 9,90 por mês ou R$ 89,90 por ano. Todas as funções incluídas.":"Estamos preparando o serviço. Cadastro e acesso temporariamente indisponíveis."}</p>
- <div class="ob-btns" ${window.INV_SERVER?"":"style=display:none"}><button class="ob-up" data-m="up">Testar grátis</button><button class="ob-in" data-m="in">Entrar</button></div></div>
+ <p class="ob-summary">Crie sua conta gratuita para organizar suas finanças.</p>
+ <div class="ob-btns"><button class="ob-up" data-m="up">Criar conta</button><button class="ob-in" data-m="in">Entrar</button></div></div>
  <section class="ob-preview" aria-label="Exemplos dos recursos"><div class="ob-art">${SL.map(s=>`<div class="ob-s">${s[1]}</div>`).join('')}</div>
  <div class="ob-caption"><span aria-live="polite"></span><div><button type="button" aria-label="Exemplo anterior">‹</button><button type="button" aria-label="Próximo exemplo">›</button></div></div></section>
  <nav class="public-links" aria-label="Informações"><a href="./termos/">Termos de Uso</a><a href="./privacidade/">Privacidade</a><a href="./contato/">Contato</a></nav></main>`;
