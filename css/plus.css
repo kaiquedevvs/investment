@@ -1,0 +1,13 @@
+.iv{box-sizing:border-box;background:#102923;color:#f4fff9;border:1px solid #31564a;border-radius:22px;padding:clamp(16px,3vw,26px);margin:0 0 18px;font:500 14px/1.55 "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere}
+dialog.iv{margin:auto;width:min(94vw,560px);max-height:90dvh;overflow:auto;z-index:2147483647}
+.iv::backdrop{background:#031512e8;backdrop-filter:blur(8px)}
+.iv h2,.iv strong,.iv b{color:#fff}.iv p,.iv label{color:#c7e2d9;margin:10px 0}.iv a,.iv summary,.iv output{color:#94f1bd;cursor:pointer}
+.ivrow,.ivgrid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ivgrid{margin:16px 0}.ivgrid>*{flex:1 1 140px;border-radius:15px;background:#1c4036;padding:14px;min-width:0}
+.iv b{display:block;font-size:clamp(18px,3vw,24px);letter-spacing:-.6px}
+.iv button{border:1px solid #487563;background:#20463a;color:#fff;border-radius:14px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:3px 0}
+.iv button:is(:hover,:focus-visible),.iv button[data-do=annual]{background:#a2f6bd;color:#102923}.iv button:is(:hover,:focus-visible) b,.iv button[data-do=annual] b{color:#102923}
+.iv details{border-top:1px solid #386052;padding-top:12px;margin-top:14px}.iv input{display:block;width:100%;padding:10px;border-radius:10px;background:white;color:#102923;border:0;box-sizing:border-box}.iv label,.iv output{display:block}
+#ivmanage{margin:0 0 14px}
+body.priv #ivnumbers,body.priv #ivform input,body.priv #ivout,body.priv #ivreport{filter:blur(9px)}
+.iv [role=status]{max-height:35vh;overflow:auto}

@@ -1,0 +1,92 @@
+/* ===== AJUSTES CELULAR + IMAGENS COM FUNDO TRANSPARENTE ===== */
+
+/* --- Larissa: recorte sem moldura e sem fundo --- */
+html #cela .lar{position:relative;width:132px;height:156px;flex:none;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+html #cela .lar:after{display:none}
+html #cela .lar i{position:absolute;inset:0;background-repeat:no-repeat;background-size:contain;background-position:center bottom;
+  filter:drop-shadow(0 6px 10px #0008);-webkit-mask-image:none;mask-image:none}
+html #cela.big .lar{width:178px;height:200px}
+html #cela .cnt{display:none;color:#8fb09b;font-size:12px;font-weight:700;white-space:nowrap}
+/* bolinha do cabeçalho do chat */
+.lav{background-color:#12261b}
+
+/* --- banner e logo: sem caixa preta atrás --- */
+.logo{background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.brand-banner{background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.brand-banner:hover{box-shadow:none!important}
+.brand-banner img{filter:drop-shadow(0 10px 28px #28d46b2e)}
+.splash .bw{background:none!important;border:0!important;border-radius:0;overflow:visible;animation:logoin 1.2s cubic-bezier(.2,1.2,.3,1) both}
+.splash .bw:after{display:none}
+.splash img{filter:drop-shadow(0 12px 34px #28d46b44)}
+
+/* --- CELULAR --- */
+html.mob,html.mob body{overflow-x:hidden;max-width:100%}
+html.mob .main{min-width:0}
+html.mob .card,html.mob .hero,html.mob .grid>*,html.mob .toolbar>*{min-width:0}
+html.mob .card canvas,html.mob .card svg,html.mob .card img{max-width:100%}
+html.mob .tablewrap,html.mob .card .scroll{max-width:100%;overflow-x:auto}
+html.mob h1,html.mob h2,html.mob h3,html.mob .value,html.mob .sub{overflow-wrap:anywhere}
+
+/* barra de botões do topo: desliza para o lado, com folga no fim e rolagem suave */
+html.mob .tb{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-right:16px;margin-right:-14px;padding-left:2px}
+html.mob .tb button{scroll-snap-align:start;white-space:nowrap}
+
+/* cartão da Larissa no celular */
+html.mob #cela{left:8px;right:8px;width:auto;max-width:calc(100vw - 16px);bottom:calc(88px + env(safe-area-inset-bottom));top:auto;align-items:flex-end;gap:0}
+html.mob #cela.up{top:calc(8px + env(safe-area-inset-top));bottom:auto}
+html.mob #cela .lar{width:88px;height:106px;margin-right:-4px}
+html.mob #cela .bub{min-width:0;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;border-radius:18px}
+html.mob #cela .bub:before{bottom:24px}
+html.mob #cela b.nm{font-size:11px;letter-spacing:1.2px}
+html.mob #cela p{margin:4px 0 10px;font-size:14px;line-height:1.5;min-height:0}
+html.mob #cela .cb{gap:8px;flex-wrap:nowrap}
+html.mob #cela .dots{display:none}
+html.mob #cela .cnt{display:inline}
+html.mob #cela .cb>span:last-child{margin-left:auto;display:flex;gap:6px}
+html.mob #cela .cb .btn{padding:8px 13px;min-height:38px;font-size:13px;white-space:nowrap}
+
+/* abertura e encerramento (cartão grande, centralizado) */
+html.mob #cela.big{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);flex-direction:column;align-items:center;gap:0}
+html.mob #cela.big .lar{width:150px;height:170px;margin:0 0 -18px;z-index:1}
+html.mob #cela.big .bub{width:100%;max-height:none}
+html.mob #cela.big .bub:before{display:none}
+html.mob #cela.big p{font-size:15px}
+html.mob #cela.big .cnt{display:none}
+
+/* telas pequenas / baixas */
+@media (max-height:640px){
+  html.mob #cela.big .lar{width:110px;height:124px}
+  html.mob #cela .lar{width:72px;height:88px}
+  html.mob #cela .bub{max-height:40vh}
+}
+@media (max-width:359px){
+  html.mob #cela .lar{width:64px;height:78px}
+  html.mob #cela .cb .btn{padding:8px 10px}
+}
+
+/* respeita quem desliga animações */
+@media (prefers-reduced-motion:reduce){
+  html #cela .lar,html #cela .lar.sway,html #cela .lar.nod,html #cela .lar.hop,html #cela .lar.bob{animation:none!important}
+}
+
+/* ===== TEMA CLARO: o site inverte as cores; aqui cada imagem recebe o tratamento certo ===== */
+/* logo e banner (feitos em branco para fundo escuro): deixam a inversão da página agir -> texto escuro */
+html.light .brand-banner img,html.light .logo img{filter:drop-shadow(0 6px 14px #1b8f4a33)}
+/* tela de login continua escura: a marca fica como no tema escuro */
+html.light #auth img{filter:drop-shadow(0 12px 34px #28d46b44)}
+/* Larissa é imagem de fundo (não <img>), então desfaz a inversão da página para manter as cores reais */
+html.light #cela .lar i{filter:invert(1) hue-rotate(180deg) drop-shadow(0 6px 10px #0005)}
+html.light .lav{filter:invert(1) hue-rotate(180deg)}
+
+/* ===== BARRA DE APP NO CELULAR ===== */
+#abar{display:none}
+html.mob #abar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;padding:calc(9px + env(safe-area-inset-top)) 16px 9px;background:#070d0bea;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1d3326}
+#abar img{width:36px;height:36px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 4px 12px #28d46b55);animation:logoin .9s cubic-bezier(.2,1.2,.3,1) both,glow 3.5s 1s infinite}
+#abar b{font-size:15px;letter-spacing:1.6px;animation:rise .6s .2s both}
+#abar span{margin-left:auto;font-size:8.5px;letter-spacing:1.8px;color:#7fae91;font-weight:700;white-space:nowrap;animation:rise .6s .35s both}
+@media (max-width:340px){#abar span{display:none}}
+@media (prefers-reduced-motion:reduce){#abar *{animation:none!important}}
+
+/* abertura imediata: cobre o app desde o primeiro quadro (sem piscar o site/logo antes da animação) */
+html,body{background:#070d0b}
+a[href*="netlify.com"],[class*="netlify-badge" i],[id*="netlify-badge" i]{display:none!important}

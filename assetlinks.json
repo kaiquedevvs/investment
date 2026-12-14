@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.investmentcontrole.twa",
+        "sha256_cert_fingerprints": ["D0:31:AD:C9:3E:41:A7:6A:5C:FB:5A:89:6E:39:AB:D0:99:37:1E:75:99:50:05:52:3F:C6:40:9F:1B:6C:D8:75"]
+      }
+    }]

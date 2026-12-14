@@ -1,0 +1,107 @@
+/* ===== CALM: visual mais leve, compacto e sem brilho; correção do modal no celular ===== */
+:root{--bg:#0f1613;--panel:#131c18;--ink:#dde6e0;--muted:#8b9a91;--line:#212e27;--mint:#86cfa8;--teal:#6fbf95;--green:#6fcf97;--red:#e38b8b;--gold:#d8b36a;--shadow:none}
+html,body{background:#0f1613}
+body{font-size:14px;letter-spacing:0;background:#0f1613}
+body::before,body::after,.hero::before,.hero:after,.card::before,#coins,.aorb{display:none!important}
+*,*::before,*::after{animation-iteration-count:1!important}
+.page.enter .grid>*,.page.enter tbody tr,.page.enter .pend,.page.enter .ins,.page.enter .progress>span,#aib,#abar img,#abar b,#abar span{animation:none!important}
+.card,.hero,.btn,.tb button,.nav button{transition:background-color .15s,border-color .15s}
+.card:hover,.grid>.card:hover,.btn:hover{transform:none!important;box-shadow:none!important;filter:none}
+
+/* ---- compacto ---- */
+.sidebar{width:216px;padding:16px 12px;background:#0c1310;border-right:1px solid var(--line);box-shadow:none}
+.main{margin-left:216px;width:calc(100% - 216px);padding:22px 26px 40px}
+.brand{padding:4px 6px 16px}.brand b{font-size:15px}.brand small{font-size:9px;letter-spacing:1px}
+.navlabel{margin:18px 8px 6px;color:#6b7c72}
+.nav button{padding:9px 10px;font-size:13px;font-weight:600;color:#a9b9af}
+.nav button:hover,.nav button.active{background:#17241d;color:#d6efe0;box-shadow:none}
+.nav button.active{box-shadow:inset 2px 0 var(--mint)}
+.top{margin-bottom:16px}.top h1{font-size:22px;margin:3px 0;letter-spacing:-.4px}
+.eyebrow{color:#6fbf95;letter-spacing:1.2px;font-size:9.5px}
+.sub{font-size:12.5px}
+.datepill{background:var(--panel);border-color:var(--line);color:var(--muted)}
+.brand-banner{display:none!important}
+.hero{background:#142019;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px;box-shadow:none}
+.hero h2{font-size:19px;margin:4px 0;color:#eaf4ee;letter-spacing:-.3px}
+.hero p{margin:0 0 12px;font-size:12.5px;color:#9db0a5}
+.grid{gap:12px}.stats{margin-bottom:14px}.two{margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:none}
+.value{font-size:21px;font-weight:700;letter-spacing:-.4px;margin:8px 0 2px}
+.stathead{font-size:11.5px;font-weight:600}.ico{width:28px;height:28px;border-radius:8px;font-size:14px;background:#1a2a21!important;color:#86cfa8!important}
+.sectiontitle{margin-bottom:10px}.sectiontitle h3{font-size:14px}
+.chartbox{height:200px}
+.btn{background:#17221c;border:1px solid #2a3a31;color:#d3e2d8;border-radius:9px;font-weight:600;padding:9px 13px}
+.btn:hover{background:#1c2a22;border-color:#3a5044}
+.btn.primary{background:var(--mint);border-color:var(--mint);color:#0c2217}
+.btn.primary:hover{background:#97dab5}
+.btn.dark{background:#1a2820;border-color:#2c3d33;color:#d6e6dc}
+.table th{font-size:10px;letter-spacing:.6px;padding:10px}.table td{padding:11px 10px;font-size:12.5px;border-color:#1c2822}
+.table tr:hover td{background:#16211b}
+.pill{background:#18291f;color:#86cfa8}.pill.out{background:#2a1b1d;color:#e38b8b}
+.progress{height:6px;background:#1c2a22}.progress span{background:#6fbf95;border-radius:20px}
+input,select{background:#0f1814!important;border:1px solid #2a3a31!important;color:#e3ede7!important;border-radius:9px!important}
+input:focus,select:focus{border-color:#6fbf95!important;box-shadow:0 0 0 2px #6fbf9533!important;outline:none}
+:focus-visible{outline:2px solid #86cfa8;outline-offset:2px}
+button,select,input[type=checkbox]{touch-action:manipulation}
+.btn:active,.nav button:active,#bnav button:active{transform:scale(.97)}
+
+/* ---- janela de lançamento (modal): sempre acima das barras, botão Salvar sempre visível ---- */
+.modalback{z-index:2500;background:#050a08cc;backdrop-filter:none}
+.modal{background:#131c18;border:1px solid var(--line);border-radius:16px;padding:18px 18px 0;display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden;box-shadow:0 20px 60px #0008}
+.modalhead{flex:none;margin-bottom:12px}
+#modalBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.modalactions{flex:none;margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#131c18}
+.modalactions .btn{min-height:44px}
+.modal.wide,.modalback.wide .modal{width:min(780px,100%)}
+html:has(.modalback.show){overflow:hidden}
+html.mob .modalback{align-items:flex-end!important;height:100dvh}
+html.mob .modal{overflow:hidden;display:flex;max-height:92dvh;border-radius:18px 18px 0 0;padding:16px 16px 0;width:100%!important;border-width:1px 0 0}
+html.mob .modalactions{margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+html.mob .modalactions .btn{flex:1}
+html.mob .modalback.show~#bnav,html.mob body:has(.modalback.show) #bnav,html.mob body:has(.modalback.show) #aib,html.mob body:has(.modalback.show) #cela{visibility:hidden}
+
+/* ---- celular mais leve ---- */
+html.mob #abar{padding:calc(7px + env(safe-area-inset-top)) 14px 7px;background:#0f1613f2;border-color:var(--line)}
+html.mob #abar img{width:28px;height:28px;filter:none}
+html.mob #abar b{font-size:13px;letter-spacing:1.2px}html.mob #abar span{display:none}
+html.mob .main{padding:12px 12px calc(84px + env(safe-area-inset-bottom))}
+html.mob .top h1{font-size:21px}
+html.mob .hero{padding:14px;border-radius:14px}html.mob .hero h2{font-size:17px}
+html.mob .card{padding:13px;border-radius:12px}html.mob .value{font-size:19px}
+html.mob .stats,html.mob .stats3{gap:8px}
+html.mob #bnav{background:#0f1613f5;backdrop-filter:none;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+html.mob #bnav button{color:#8b9a91;font-size:10px}html.mob #bnav button.on{color:#86cfa8}
+#bnav .add{top:-14px}#bnav .add i{width:48px;height:48px;font-size:26px;background:#86cfa8;color:#0c2217;box-shadow:0 4px 12px #0006}
+html.mob .table tr{background:var(--panel);border-color:var(--line);padding:10px 12px;margin-bottom:8px;border-radius:12px}
+html.mob #more .sh{background:#131c18;border-color:var(--line)}
+html.mob #more .sh button{min-height:56px}
+html.mob .toolbar>div{flex-wrap:wrap}
+
+/* ---- importador de extrato ---- */
+.imp-drop{border:1.5px dashed #34493c;border-radius:12px;padding:20px 14px;text-align:center;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s}
+.imp-drop.over,.imp-drop:hover{border-color:#86cfa8;background:#16231c}
+.imp-drop b{display:block;color:#e3ede7;font-size:14px;margin-bottom:4px}
+.imp-or{text-align:center;color:var(--muted);font-size:11px;margin:10px 0}
+.imp-ta{width:100%;min-height:84px;resize:vertical;padding:10px 12px;font:12.5px/1.4 ui-monospace,monospace}
+.imp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12.5px}
+.imp-bar b{font-size:15px}
+.imp-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.imp-chips button{border:1px solid #2a3a31;background:#17221c;color:#b8cabf;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;min-height:34px}
+.imp-chips button.on{background:#86cfa8;border-color:#86cfa8;color:#0c2217}
+.imp-chips label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;min-height:34px}
+.imp-list{display:grid;gap:6px}
+.imp-row{display:grid;grid-template-columns:30px 1fr 92px 104px 128px;grid-template-areas:"ck nm dt am ct";gap:8px;align-items:center;padding:8px 10px;background:#101813;border:1px solid var(--line);border-radius:10px}
+.imp-row.off{opacity:.5}.imp-row .ck{grid-area:ck;width:20px;height:20px;accent-color:#86cfa8}
+.imp-row .nm{grid-area:nm;width:100%;min-width:0;padding:8px 10px;font-size:13px}.imp-row .dt{grid-area:dt;font-size:12.5px;color:var(--muted)}
+.imp-row .am{grid-area:am;text-align:right;font-weight:700;color:var(--red);white-space:nowrap}.imp-row .am.in{color:var(--green)}
+.imp-row .ct{grid-area:ct;padding:7px 8px;font-size:12.5px;min-width:0}
+.imp-row .dup{grid-column:2/-1;font-size:11px;color:var(--gold)}
+html.mob .imp-row{grid-template-columns:30px 1fr auto;grid-template-areas:"ck nm am" ". dt ct"}
+html.mob .imp-row .ct{justify-self:end;max-width:150px}
+.imp-note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+@media (max-width:700px){.sidebar{width:74px}.main{margin-left:74px;width:calc(100% - 74px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* botões flutuantes sem brilho */
+#fab>button,#aib{box-shadow:0 3px 10px #0006!important;background:#86cfa8;color:#0c2217}
+#aib{background:#17221c;color:#86cfa8;border-color:#2a3a31}
+.pageart{display:none!important}

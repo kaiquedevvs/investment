@@ -1,0 +1,22 @@
+/* ===== MOVIMENTO: entradas escalonadas, números que sobem, resposta ao toque e modo aplicativo ===== */
+.btn,.nav button,#bnav button,.fab{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,border-color .25s,filter .25s}
+.btn:active,.nav button:active,#bnav button:active,.fab:active{transform:scale(.96)}
+@media(hover:hover){.btn:hover{transform:translateY(-1px)}.grid>.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}.grid>.card:hover{transform:translateY(-3px);border-color:#2f6a44;box-shadow:0 18px 44px #0006}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.page.enter .grid>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.page.enter .grid>*:nth-child(1){animation-delay:.10s}.page.enter .grid>*:nth-child(2){animation-delay:.17s}.page.enter .grid>*:nth-child(3){animation-delay:.24s}
+.page.enter .grid>*:nth-child(4){animation-delay:.31s}.page.enter .grid>*:nth-child(5){animation-delay:.38s}.page.enter .grid>*:nth-child(n+6){animation-delay:.45s}
+.page.enter .progress>span{transform-origin:left;animation:barIn .9s cubic-bezier(.2,.8,.2,1) .25s backwards}
+.page.enter tbody tr,.page.enter .pend,.page.enter .ins{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.page.enter tbody tr:nth-child(1),.page.enter .pend:nth-child(1),.page.enter .ins:nth-child(1){animation-delay:.15s}
+.page.enter tbody tr:nth-child(2),.page.enter .pend:nth-child(2),.page.enter .ins:nth-child(2){animation-delay:.2s}
+.page.enter tbody tr:nth-child(3),.page.enter .pend:nth-child(3),.page.enter .ins:nth-child(3){animation-delay:.25s}
+.page.enter tbody tr:nth-child(4),.page.enter .pend:nth-child(4),.page.enter .ins:nth-child(4){animation-delay:.3s}
+.page.enter tbody tr:nth-child(n+5),.page.enter .pend:nth-child(n+5),.page.enter .ins:nth-child(n+5){animation-delay:.35s}
+.applink{width:100%;margin:12px 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px}
+.apk-steps{margin:8px 0 0;padding-left:20px;line-height:1.65;font-size:13.5px}.apk-steps li{margin:8px 0}
+/* modo aplicativo (aberto pelo ícone da tela inicial): sem pull-to-refresh, sem destaque azul ao tocar */
+html.inapp{overscroll-behavior-y:contain}html.inapp *{-webkit-tap-highlight-color:transparent}
+html.inapp body{-webkit-user-select:none;user-select:none}html.inapp input,html.inapp textarea,html.inapp .lg-body,html.inapp .value{-webkit-user-select:text;user-select:text}
+@media (prefers-reduced-motion:reduce){.page.enter *{animation:none!important}.btn:hover,.grid>.card:hover{transform:none}}

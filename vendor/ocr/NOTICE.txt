@@ -1,0 +1,5 @@
+Tesseract.js 7.0.0 (https://github.com/naptha/tesseract.js)
+Tesseract.js-core 7.0.0 (https://github.com/naptha/tesseract.js-core)
+Portuguese LSTM model from @tesseract.js-data/por 1.0.0, 4.0.0_best_int
+(https://github.com/naptha/tessdata).
+The bundled OCR engine and model run on the device.
