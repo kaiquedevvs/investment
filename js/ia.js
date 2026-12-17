@@ -67,15 +67,26 @@ function contextFor(question) {
   }
   return ctx;
 }
-async function claude(q){let C=window.INV_AI||{},key=C.key;if(!document.getElementById('aiOnline')?.checked||(!key&&!C.proxy))return local(q);
-const ctx=JSON.stringify(contextFor(q));
-try{let tk=(C.proxy&&window.invCloud)?await window.invCloud.token():null;let r=await fetch(C.proxy||'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json',...(tk?{authorization:'Bearer '+tk}:{}),...(!C.proxy&&key?{'x-api-key':key}:{}),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:700,system:'Você é o assistente financeiro do app INVESTMENT. Responda em português, curto e direto, usando só os dados fornecidos (valores em R$). Não é recomendação de investimento.',messages:[{role:'user',content:'Dados: '+ctx+'\n\nPergunta: '+q}]})}),j=await r.json();if(!j.content)throw (j.error&&j.error.message)||j.errorMessage||('resposta inesperada, código '+r.status);return esc(j.content.map(c=>c.text||'').join('')).replace(/\n/g,'<br>')}catch(e){return'Não consegui falar com a IA ('+esc(String(e))+'). Resposta local: '+local(q)}}
-const aib=h('button',{id:'aib',title:'Assistente IA',onclick:()=>{aip.showModal();if(matchMedia("(hover:hover) and (pointer:fine)").matches)aiq.focus();else aip.querySelector(".ah button").focus()}},'✦'),aip=h('dialog',{id:'aip',ariaLabel:'Conversa com Larissa'},`<div class="ah"><b>✦ Assistente INVESTMENT</b><button type="button" aria-label="Fechar conversa" onclick="this.closest('dialog').close()">✕</button></div><div id="amsgs"><div class="b"><img class="lar-welcome" src="assets/larissa-b-v2.webp" alt=""><strong>Vamos olhar suas finanças?</strong>Me pergunte sobre seus gastos, saldo ou contas a pagar.</div></div><div class="ac">${['Quanto gastei com alimentação?','Previsão do mês','Contas a pagar','Onde gasto mais?'].map(x=>`<button>${x}</button>`).join('')}</div><form id="aif"><input id="aiq" aria-label="Mensagem para Larissa" placeholder="Escreva para a Larissa…" autocomplete="off"><button class="btn primary" aria-label="Enviar mensagem">Enviar</button></form>`);
-const permission=h('label',{className:'ai-permission'},'<input id="aiOnline" type="checkbox"><span>Usar a IA da Anthropic. Ao enviar, ela receberá minha pergunta e os totais relacionados ao assunto. Com esta opção desmarcada, a resposta é calculada neste aparelho.</span>');
-aip.querySelector('#amsgs').append(permission);
+async function claude(q){
+ if(window.larissaFree?.ready)return window.larissaFree.reply(q,contextFor(q));
+ return local(q);
+}
+const aib=h('button',{id:'aib',title:'Assistente IA',onclick:()=>{aip.showModal();if(matchMedia("(hover:hover) and (pointer:fine)").matches)aiq.focus();else aip.querySelector(".ah button").focus()}},'✦'),aip=h('dialog',{id:'aip',ariaLabel:'Conversa com Larissa'},`<div class="ah"><b>✦ Assistente INVESTMENT</b><button type="button" aria-label="Fechar conversa" onclick="this.closest('dialog').close()">✕</button></div><div id="amsgs"><div class="b"><img class="lar-welcome" src="assets/larissa-b-v2.webp" alt=""><strong>Vamos olhar suas finanças?</strong>Consulte seus gastos ou peça para registrar uma dívida. Ative a IA gratuita para conversar e propor metas e limites.</div></div><div class="ac">${['Coloque uma dívida de 300','Quanto gastei com alimentação?','Previsão do mês','Contas a pagar'].map(x=>`<button>${x}</button>`).join('')}</div><form id="aif"><input id="aiq" aria-label="Mensagem para Larissa" placeholder="Escreva para a Larissa…" autocomplete="off"><button class="btn primary" aria-label="Enviar mensagem">Enviar</button></form>`);
 document.body.append(aib,aip);aip.addEventListener('close',()=>document.querySelector('#askbar')?.focus());
 const say=(t,c)=>{let d=h('div',{className:c},t);amsgs.append(d);amsgs.scrollTop=1e9;return d};
-async function ask(q){say(esc(q),'u');let w=say('…','b');w.innerHTML=await claude(q);amsgs.scrollTop=1e9}
+let asking=false;
+async function ask(q){
+ if(asking)return;
+ asking=true;
+ const submit=aif.querySelector('button');
+ submit.disabled=true;
+ say(esc(q),'u');
+ const w=say('Pensando…','b');
+ try{
+   w.innerHTML=(await window.larissaAction(q)) ?? await claude(q);
+ }catch(error){console.warn(error);w.textContent='Não consegui concluir o pedido. Confira seus registros antes de tentar novamente.'}
+ finally{asking=false;submit.disabled=false;amsgs.scrollTop=1e9}
+}
 aif.onsubmit=e=>{e.preventDefault();let q=aiq.value.trim();if(q){aiq.value='';ask(q)}};aip.querySelectorAll('.ac button').forEach(b=>b.onclick=()=>ask(b.textContent));
 
 /* --- sino --- */
@@ -100,5 +111,3 @@ const rb=$('#reports .card:last-child .sectiontitle');rb.append(h('span',{},' <b
 const _r=renderAll;window.renderAll=()=>{_r();try{scan();let F=forecast(),p=$('#fcast');if(!p&&$('#pro')){p=h('div',{id:'fcast',className:'tip'});$('#pro').after(p)}if(p)p.innerHTML=`<b>✦ Previsão de fechamento (${mlabel(month())})</b><p>Despesas previstas: <b>${brl(F.proj)}</b> · Receitas: ${brl(F.inc)} · Resultado: <b class="${F.left<0?'negative':'positive'}">${brl(F.left)}</b>${F.cur?' · projeção pelo ritmo diário atual':''}</p>`}catch(e){console.error(e)}};
 setInterval(scan,3e5);
 })();
-
-
