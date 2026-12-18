@@ -83,7 +83,7 @@ async function ask(q){
  say(esc(q),'u');
  const w=say('Pensando…','b');
  try{
-   w.innerHTML=(await window.larissaAction(q)) ?? await claude(q);
+   w.innerHTML=window.larissaFacts(q) ?? (await window.larissaAction(q)) ?? await claude(q);
  }catch(error){console.warn(error);w.textContent='Não consegui concluir o pedido. Confira seus registros antes de tentar novamente.'}
  finally{asking=false;submit.disabled=false;amsgs.scrollTop=1e9}
 }
