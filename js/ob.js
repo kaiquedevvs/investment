@@ -77,5 +77,5 @@ const _r=window.renderAll;window.renderAll=()=>{_r();try{render()}catch(e){conso
 
 /* barra "Pergunte à Larissa" */
 const ask=document.createElement('button');ask.id='askbar';ask.setAttribute('role','button');ask.tabIndex=0;ask.innerHTML='<span class="larissa-portrait"><img src="assets/larissa-a-v2.webp" alt="" class="larissa-thumb" width="34" height="34"></span><span>Larissa</span>';ask.setAttribute('aria-label','Pergunte à Larissa');
-const open=()=>{const b=$('#aib');b&&b.click()};ask.onclick=open;document.querySelector('.top').append(ask);
+const open=()=>{const b=$('#aib');b&&b.click()};ask.onclick=open;(document.querySelector('.top .tb') || document.querySelector('.top')).append(ask);
 })();
