@@ -523,3 +523,15 @@ html.mob body:has(#aip[open]) #bnav { display:none !important; }
     font-size:13px;
   }
 }
+
+/* Keep the toolbar above sibling pages while its menu is open. */
+html.mob .main > header.top:has(.mobile-tools[open]) {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+html.mob .main > header.top .mobile-tools-list {
+  max-height: min(60dvh, 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
