@@ -404,3 +404,122 @@ html.mob body #bnav button.add > svg {
 html.mob body #bnav button.add span { display:block; }
 html.mob body #bnav button:active { opacity:.75; }
 html.mob body:has(#aip[open]) #bnav { display:none !important; }
+
+/* Cabeçalho compacto no celular */
+.mobile-month { display:contents; }
+.mobile-tools { display:none; }
+@media(max-width:820px), (pointer:coarse) and (max-width:1100px) {
+  html.mob body .main .top {
+    display:block !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:4px 2px !important;
+    margin:0 0 10px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:none !important;
+  }
+  html.mob body .main .top .tb {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    gap:5px !important;
+    width:100% !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+  }
+  html.mob body .top .mobile-month {
+    display:flex;
+    align-items:center;
+    gap:2px;
+    flex:1 1 auto;
+    min-width:0;
+    border:1px solid #304638;
+    border-radius:12px;
+    background:#132018;
+    padding:2px;
+  }
+  html.mob body .top .mobile-month button {
+    border:0 !important;
+    background:transparent !important;
+    color:#d6e7da !important;
+    padding:0 !important;
+    min-height:36px !important;
+    width:30px !important;
+    min-width:30px !important;
+    flex:none;
+    display:grid;
+    place-items:center;
+  }
+  html.mob body .top .mobile-month .mm {
+    width:auto !important;
+    min-width:0 !important;
+    flex:1 1 auto;
+    font-size:clamp(11px,3.2vw,14px);
+    white-space:nowrap;
+  }
+  html.mob body .top .mobile-month .depth-icon {
+    width:20px;
+    height:20px;
+    background:none;
+    border:0;
+    box-shadow:none;
+    margin:0;
+  }
+  html.mob body .top .mobile-extra { display:none !important; }
+  html.mob body .top .tb #askbar {
+    flex:none !important;
+    height:40px !important;
+    min-height:40px !important;
+    width:auto !important;
+    padding:3px !important;
+    border-radius:50% !important;
+    gap:0 !important;
+    margin:0 !important;
+    background:#17251c !important;
+    border:1px solid #395343 !important;
+  }
+  html.mob body .top #askbar span:not(.larissa-portrait) { display:none; }
+  html.mob body .top #askbar .larissa-portrait { width:32px; height:32px; }
+  html.mob body .mobile-tools { display:block; position:relative; flex:none; }
+  html.mob body .mobile-tools summary {
+    list-style:none;
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    border:1px solid #304638;
+    border-radius:12px;
+    background:#132018;
+    color:#c5dfcc;
+    cursor:pointer;
+  }
+  html.mob body .mobile-tools summary::-webkit-details-marker { display:none; }
+  html.mob body .mobile-tools summary svg { width:21px; height:21px; }
+  html.mob body .mobile-tools-list {
+    position:absolute;
+    top:calc(100% + 6px);
+    right:0;
+    width:172px;
+    padding:6px;
+    border:1px solid #395343;
+    border-radius:12px;
+    background:#142219;
+    z-index:90;
+    box-shadow:0 8px 24px #0006;
+  }
+  html.mob body .mobile-tools:not([open]) .mobile-tools-list { display:none; }
+  html.mob body .mobile-tools-list button {
+    display:block;
+    width:100%;
+    min-height:38px;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:#e1eee4;
+    text-align:left;
+    padding:8px;
+    font-size:13px;
+  }
+}
